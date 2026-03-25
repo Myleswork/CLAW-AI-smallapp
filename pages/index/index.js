@@ -12,6 +12,12 @@ Page({
     });
   },
 
+  goToDiagnose() {
+    wx.navigateTo({
+      url: '/pages/diagnose/diagnose'
+    });
+  },
+
   goToDetail(event) {
     const { id } = event.detail;
 

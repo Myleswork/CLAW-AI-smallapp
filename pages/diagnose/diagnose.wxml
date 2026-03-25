@@ -1,0 +1,76 @@
+<view class="container page-diagnose">
+  <view class="panel hero-panel" wx:if="{{!hasResult && !isAnalyzing}}">
+    <text class="section-title">环境自检排错终端</text>
+    <text class="section-desc">粘贴终端输出或报错日志，自动识别常见环境问题并生成修复建议。</text>
+
+    <textarea
+      class="diagnose-textarea"
+      maxlength="-1"
+      placeholder="例如：node -v&#10;npm -v&#10;报错全文..."
+      value="{{inputValue}}"
+      bindinput="handleInput"
+    />
+
+    <view class="action-row">
+      <button class="primary-button" bindtap="handleSubmit">开始诊断</button>
+      <button class="ghost-button" bindtap="toggleSample">查看示例</button>
+    </view>
+  </view>
+
+  <view class="panel sample-panel" wx:if="{{sampleVisible && !hasResult && !isAnalyzing}}">
+    <text class="sample-title">示例输入</text>
+    <view class="sample-list">
+      <view class="sample-chip" wx:for="{{samples}}" wx:key="*this" data-value="{{item}}" bindtap="fillSample">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="panel status-panel" wx:if="{{isAnalyzing}}">
+    <text class="status-title">正在诊断环境问题</text>
+    <text class="status-line">正在识别环境关键词</text>
+    <text class="status-line">正在匹配常见错误模式</text>
+    <text class="status-line">正在生成修复建议</text>
+  </view>
+
+  <view class="panel summary-panel" wx:if="{{hasResult && !isAnalyzing}}">
+    <text class="summary-title">诊断结果</text>
+    <text class="summary-desc">{{summary}}</text>
+
+    <view class="summary-counts">
+      <view class="count-chip fail">失败 {{counts.fail}}</view>
+      <view class="count-chip warning">警告 {{counts.warning}}</view>
+      <view class="count-chip pass">通过 {{counts.pass}}</view>
+    </view>
+  </view>
+
+  <view class="panel empty-result-panel" wx:if="{{hasResult && !isAnalyzing && !results.length}}">
+    <text class="empty-result-title">暂未识别出明确问题</text>
+    <text class="section-desc">请补充更完整的报错全文，或粘贴 node / npm / git / CLI 相关版本输出。</text>
+  </view>
+
+  <view class="result-list" wx:if="{{hasResult && !isAnalyzing && results.length}}">
+    <view class="panel result-card" wx:for="{{results}}" wx:key="id">
+      <view class="result-card__header" data-id="{{item.id}}" bindtap="toggleResultDetail">
+        <text class="result-card__title">{{item.title}}</text>
+        <text class="result-card__badge {{item.status}}">{{item.statusText}}</text>
+      </view>
+      <text class="result-card__summary">{{item.summary}}</text>
+      <text class="result-card__reason">原因：{{item.reason}}</text>
+      <text class="result-card__suggestion">建议：{{item.suggestion}}</text>
+
+      <view class="result-card__detail" wx:if="{{item.expanded}}">
+        <text class="result-card__evidence">命中依据：{{item.matchedText}}</text>
+        <text class="result-card__command-title">建议命令</text>
+        <text class="result-card__command" wx:for="{{item.commands}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="floating-actions" wx:if="{{hasResult && !isAnalyzing}}">
+    <copy-button
+      content="{{copiedAdvice}}"
+      text="复制全部建议"
+      successText="修复建议已复制"
+    />
+    <button class="ghost-button ghost-button--stack" bindtap="resetDiagnosis">重新诊断</button>
+  </view>
+</view>

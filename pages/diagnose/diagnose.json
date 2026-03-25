@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "环境自检排错终端",
+  "usingComponents": {
+    "copy-button": "/components/copy-button/copy-button"
+  }
+}

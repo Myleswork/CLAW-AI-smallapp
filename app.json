@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0b1020",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "AI 效率工具导航",
+    "backgroundColor": "#050814",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2"
+}

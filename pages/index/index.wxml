@@ -1,0 +1,16 @@
+<view class="container page-index">
+  <view class="hero">
+    <text class="section-title">AI Claw 助手集散地</text>
+    <text class="section-desc">聚合热门 AI 编程辅助工具，快速查看定位、差异与配置上手指南。</text>
+  </view>
+
+  <view class="tool-list">
+    <!-- 遍历 mock 数据渲染工具卡片，并监听自定义点击事件做页面跳转 -->
+    <tool-card
+      wx:for="{{tools}}"
+      wx:key="id"
+      tool="{{item}}"
+      bind:cardtap="goToDetail"
+    />
+  </view>
+</view>

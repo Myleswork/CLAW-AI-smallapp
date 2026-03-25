@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "copy-button": "/components/copy-button/copy-button",
+    "mp-html": "/components/mp-html/index"
+  }
+}

@@ -1,0 +1,19 @@
+/* 首页：使用列表式布局，强调工具导航感 */
+.page-index {
+  padding-top: 40rpx;
+}
+
+.hero {
+  padding: 32rpx;
+  border: 1rpx solid rgba(77, 163, 255, 0.22);
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, rgba(77, 163, 255, 0.12), rgba(13, 19, 36, 0.96));
+  box-shadow: var(--shadow-panel);
+}
+
+.tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-top: 28rpx;
+}

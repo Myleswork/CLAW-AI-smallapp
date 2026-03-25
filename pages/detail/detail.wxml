@@ -1,0 +1,48 @@
+<view class="container page-detail" wx:if="{{loaded}}">
+  <block wx:if="{{found}}">
+    <view class="detail-header">
+      <view class="detail-logo">
+        <view class="detail-logo-inner"></view>
+      </view>
+
+      <view class="detail-meta">
+        <text class="detail-name">{{tool.name}}</text>
+        <view class="detail-tags">
+          <text class="detail-tag" wx:for="{{tool.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+        <text class="detail-desc">{{tool.short_desc}}</text>
+      </view>
+    </view>
+
+    <view class="guide-panel">
+      <text class="guide-title">配置教程</text>
+      <!-- 先在 JS 中把 Markdown 转为 HTML，再交给 mp-html 统一渲染和套用深色样式 -->
+      <mp-html
+        container-style="color: #d8e6ff;"
+        content="{{renderedContent}}"
+        tag-style="{{markdownTagStyle}}"
+      />
+    </view>
+
+    <view class="floating-copy">
+      <!-- 底部固定按钮复制 copy_template 纯文本模板，而不是 Markdown 教程正文 -->
+      <copy-button
+        content="{{copyContent}}"
+        text="复制完整配置脚本"
+        successText="配置模板已复制到剪贴板"
+      ></copy-button>
+    </view>
+  </block>
+
+  <view class="empty-panel" wx:else>
+    <text class="section-title">未找到对应工具</text>
+    <text class="section-desc">请返回首页重新选择工具卡片。</text>
+  </view>
+</view>
+
+<view class="container page-detail" wx:else>
+  <view class="loading-panel">
+    <text class="section-title">正在加载工具详情</text>
+    <text class="section-desc">请稍候，正在读取本地 Mock 数据。</text>
+  </view>
+</view>

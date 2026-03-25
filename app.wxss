@@ -1,0 +1,46 @@
+/* app.wxss */
+/* 全局主题变量：深色背景 + 科技蓝高亮 */
+page {
+  --color-primary: #4da3ff;
+  --color-primary-soft: rgba(77, 163, 255, 0.16);
+  --color-bg: #050814;
+  --color-panel: #0d1324;
+  --color-panel-strong: #121a31;
+  --color-border: #21304f;
+  --color-text: #e8f0ff;
+  --color-text-secondary: #96a7c7;
+  --color-tag-bg: rgba(77, 163, 255, 0.12);
+  --color-success: #38d39f;
+  --shadow-panel: 0 12rpx 36rpx rgba(0, 0, 0, 0.28);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+view,
+text,
+button,
+navigator {
+  box-sizing: border-box;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 32rpx;
+  background:
+    radial-gradient(circle at top right, rgba(77, 163, 255, 0.14), transparent 34%),
+    linear-gradient(180deg, #070b18 0%, #050814 100%);
+}
+
+.section-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.section-desc {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}

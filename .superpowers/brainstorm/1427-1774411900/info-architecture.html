@@ -1,0 +1,80 @@
+<h2>小程序环境自检排错终端 · 信息架构草图</h2>
+<p class="subtitle">这版展示推荐的 MVP 结构：在现有工具导航基础上，新增一个通用诊断入口与结构化检查结果页。</p>
+
+<div class="section">
+  <div class="label">用户路径</div>
+  <div class="mockup">
+    <div class="mockup-header">Flow</div>
+    <div class="mockup-body">
+      <div class="mock-nav">首页工具导航</div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:16px;">
+        <div class="mock-content" style="flex:1; min-width:220px;">1. 进入“环境自检排错终端”</div>
+        <div class="mock-content" style="flex:1; min-width:220px;">2. 粘贴终端输出 / 报错日志</div>
+        <div class="mock-content" style="flex:1; min-width:220px;">3. 开始诊断</div>
+        <div class="mock-content" style="flex:1; min-width:220px;">4. 查看检查清单结果</div>
+        <div class="mock-content" style="flex:1; min-width:220px;">5. 展开修复建议 / 复制命令</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-header">A. 首页入口区</div>
+        <div class="mockup-body">
+          <div class="mock-nav">AI 效率工具导航</div>
+          <div class="placeholder" style="margin-top:12px;">现有工具卡片列表</div>
+          <div class="mock-button" style="margin-top:14px; width:100%;">环境自检排错终端</div>
+          <div class="placeholder" style="margin-top:10px;">一句说明：粘贴日志，自动定位常见环境问题</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>首页新增独立入口</h3>
+      <p>保持现有工具导航不动，在首页新增一个明显入口进入通用诊断台。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-header">B. 诊断输入页</div>
+        <div class="mockup-body">
+          <div class="placeholder">标题：粘贴终端输出或报错日志</div>
+          <textarea class="mock-input" style="height:120px; width:100%;">例如：node -v、npm -v、命令找不到、登录失败、连接超时...</textarea>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <button class="mock-button" style="flex:1;">开始诊断</button>
+            <button class="mock-button" style="flex:1; opacity:.6;">查看示例</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>单独输入页</h3>
+      <p>让用户专注提交日志，降低首页复杂度，也便于以后接入按工具定制诊断。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-header">C. 诊断结果页</div>
+        <div class="mockup-body">
+          <div class="mock-content">总体结论：2 个通过 / 1 个警告 / 2 个失败</div>
+          <div class="mock-content" style="margin-top:10px; border-left:4px solid #22c55e;">Node.js：通过</div>
+          <div class="mock-content" style="margin-top:10px; border-left:4px solid #f59e0b;">网络/代理：警告</div>
+          <div class="mock-content" style="margin-top:10px; border-left:4px solid #ef4444;">CLI 命令：失败</div>
+          <div class="mock-button" style="margin-top:12px; width:100%;">复制修复命令</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>结构化结果清单</h3>
+      <p>每项给状态、原因和修复建议，符合你想要的清单式结果。</p>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:18px;">如果你愿意，可以点选你最关注的区域；也可以只在终端回复你的反馈。</p>

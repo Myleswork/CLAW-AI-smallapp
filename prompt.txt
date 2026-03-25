@@ -1,0 +1,48 @@
+# Role & Context
+你现在是一位资深的微信小程序全栈开发者。我需要你从零开始帮我搭建一个名为“AI Claw 助手集散地”的微信小程序 MVP 版本。
+这个小程序的主要目的是向用户介绍、对比并提供 qclaw、workbuddy 等 AI 编程辅助工具的配置指南。
+
+# Tech Stack
+- 框架：微信小程序原生框架 (Native WeChat Mini Program)
+- 样式：原生 WXSS，请尽量写出具有极客感、类似代码编辑器质感的 UI（深色模式为主，科技蓝点缀）。
+- 数据：目前不需要对接真实后端，请在本地建立 `mock/` 目录，使用 JSON 文件模拟数据库。
+
+# Project Structure Requirement
+请严格按照以下结构初始化和编写代码：
+├── app.js / app.json / app.wxss
+├── components/           # 复用组件库
+│   ├── tool-card/        # 工具列表卡片组件
+│   └── copy-button/      # 一键复制按钮组件
+├── mock/                 # 模拟数据
+│   └── tools.js          # 包含 qclaw, workbuddy 等工具的 JSON 列表
+└── pages/                # 页面目录
+    ├── index/            # 首页：工具瀑布流或列表展示
+    └── detail/           # 详情页：展示 Markdown 格式的配置教程
+
+# Execution Steps (Please execute step by step)
+
+**Step 1: 初始化项目结构与全局配置**
+- 生成 `app.json`，配置好 `pages` 路由，设置一个深色主题的 `window` 导航栏，标题为“AI 效率工具导航”。
+- 在 `app.wxss` 中定义好全局的基础 CSS 变量（如主色调、背景色、文本色）。
+
+**Step 2: 构建 Mock 数据**
+- 在 `mock/tools.js` 中生成至少 3 条测试数据（例如 qclaw, workbuddy, windsurf），字段需包含：id, name, tags (数组), short_desc, guide_content (包含代码块的 markdown 字符串)。
+
+**Step 3: 封装核心组件**
+- 开发 `tool-card` 组件，接收工具对象作为 property，展示 Logo占位、名称、标签和简介。
+- 开发 `copy-button` 组件，点击后调用微信的 `wx.setClipboardData` API，并要有 Toast 成功提示。
+
+**Step 4: 开发首页 (pages/index)**
+- 引入 `mock/tools.js` 的数据并在 `data` 中初始化。
+- 遍历渲染 `tool-card` 组件。
+- 点击卡片可以带 `id` 参数跳转到 `pages/detail`。
+
+**Step 5: 开发详情页 (pages/detail)**
+- 接收路由参数 `id`，从 mock 数据中筛选出对应工具的数据。
+- 页面顶部展示工具基本信息，主体部分渲染 `guide_content`（为了 MVP 快速跑通，暂时先用 `<text>` 标签包裹简单的多行文本模拟教程，预留好接入 Markdown 解析器的空间）。
+- 底部固定悬浮一个按钮：“复制完整配置脚本”，复用 `copy-button` 组件。
+
+# Constraints & Rules
+1. 你的回答不要有过多的解释，直接开始创建文件和编写代码。
+2. 遇到需要外部图标的地方，暂时先用 CSS 绘制简单的几何图形或留出带边框的 view 占位。
+3. 代码必须包含清晰的中文注释，特别是数据绑定和页面跳转的逻辑处。

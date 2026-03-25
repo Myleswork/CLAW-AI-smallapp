@@ -1,0 +1,17 @@
+/* 通用复制按钮：固定使用高亮蓝色，增强操作感 */
+.copy-button {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  border: none;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #4da3ff 0%, #2e6bff 100%);
+  color: #f5f9ff;
+  font-size: 28rpx;
+  font-weight: 700;
+  box-shadow: 0 10rpx 28rpx rgba(46, 107, 255, 0.35);
+}
+
+.copy-button::after {
+  border: none;
+}

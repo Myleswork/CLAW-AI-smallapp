@@ -1,0 +1,71 @@
+/* 工具卡片：模拟代码编辑器面板风格 */
+.tool-card {
+  display: flex;
+  gap: 24rpx;
+  padding: 28rpx;
+  border: 1rpx solid var(--color-border);
+  border-radius: 24rpx;
+  background: linear-gradient(180deg, rgba(18, 26, 49, 0.96) 0%, rgba(13, 19, 36, 0.98) 100%);
+  box-shadow: var(--shadow-panel);
+}
+
+.tool-logo {
+  position: relative;
+  width: 88rpx;
+  height: 88rpx;
+  flex-shrink: 0;
+  border: 1rpx solid rgba(77, 163, 255, 0.45);
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, rgba(77, 163, 255, 0.18), rgba(77, 163, 255, 0.04));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tool-logo-inner {
+  width: 36rpx;
+  height: 36rpx;
+  border: 3rpx solid var(--color-primary);
+  border-radius: 10rpx;
+  transform: rotate(45deg);
+}
+
+.tool-content {
+  flex: 1;
+}
+
+.tool-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tool-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.tool-tag {
+  padding: 6rpx 14rpx;
+  border: 1rpx solid rgba(77, 163, 255, 0.25);
+  border-radius: 999rpx;
+  background: var(--color-tag-bg);
+  font-size: 20rpx;
+  color: var(--color-primary);
+}
+
+.tool-desc {
+  display: block;
+  margin-top: 18rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}

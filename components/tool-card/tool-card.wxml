@@ -1,0 +1,19 @@
+<view class="tool-card" bindtap="handleTap">
+  <!-- 工具 Logo 占位区域：当前用几何图形模拟，后续可替换为真实图标 -->
+  <view class="tool-logo">
+    <view class="tool-logo-inner"></view>
+  </view>
+
+  <view class="tool-content">
+    <view class="tool-header">
+      <text class="tool-name">{{tool.name}}</text>
+    </view>
+
+    <!-- 标签区：通过数组遍历展示工具分类信息 -->
+    <view class="tool-tags">
+      <text class="tool-tag" wx:for="{{tool.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+
+    <text class="tool-desc">{{tool.short_desc}}</text>
+  </view>
+</view>

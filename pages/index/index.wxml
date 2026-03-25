@@ -4,6 +4,12 @@
     <text class="section-desc">聚合热门 AI 编程辅助工具，快速查看定位、差异与配置上手指南。</text>
   </view>
 
+  <view class="diagnose-entry" bindtap="goToDiagnose">
+    <view class="diagnose-entry__badge">MVP</view>
+    <text class="diagnose-entry__title">环境自检排错终端</text>
+    <text class="diagnose-entry__desc">粘贴终端输出或报错日志，快速识别常见环境问题并获取修复建议。</text>
+  </view>
+
   <view class="tool-list">
     <!-- 遍历 mock 数据渲染工具卡片，并监听自定义点击事件做页面跳转 -->
     <tool-card

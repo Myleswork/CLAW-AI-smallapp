@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/diagnose/diagnose",
     "pages/detail/detail"
   ],
   "window": {
